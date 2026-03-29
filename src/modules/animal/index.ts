@@ -1,0 +1,1 @@
+export { AnimalMain } from "./AnimalMain";

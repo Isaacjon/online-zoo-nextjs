@@ -1,0 +1,1 @@
+export { RegisterMain } from "./RegisterMain";
