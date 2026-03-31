@@ -461,6 +461,26 @@
   color: var(--white);
 }
 
+.animal-card__favorite {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  z-index: 3;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(32, 17, 48, 0.85);
+  color: var(--white);
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.animal-card__favorite--active {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
 .animal-card__info {
   position: relative;
   z-index: 2;

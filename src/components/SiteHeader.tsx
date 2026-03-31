@@ -17,6 +17,7 @@ const NAV = [
     match: (p: string) => p === "/animal" || p.startsWith("/animal?"),
   },
   { href: "/contact", label: "CONTACT US", match: (p: string) => p === "/contact" },
+  { href: "/favorites", label: "FAVORITES", match: (p: string) => p === "/favorites" },
 ] as const;
 
 function UserIcon() {

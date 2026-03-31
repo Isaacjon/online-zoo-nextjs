@@ -230,6 +230,8 @@
   color: var(--orange);
   background: transparent;
 
+  white-space: nowrap;
+
   &:hover {
     background: var(--orange);
     color: #ffffff;
@@ -254,7 +256,9 @@
   border-radius: 5px;
   background: transparent;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
 }
 
 .btn_nav img {

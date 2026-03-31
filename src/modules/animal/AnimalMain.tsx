@@ -23,6 +23,10 @@ import {
 } from "./helpers";
 import { getPetSlug } from "@/lib/pet-slug";
 import { GiveDonateButton } from "@/components/donate/DonateTriggerButtons";
+import {
+  toggleFavoritePet,
+  useFavoritePetIds,
+} from "@/lib/favorites";
 import { AnimalMapModal } from "./AnimalMapModal";
 import "./animal.css";
 
@@ -70,6 +74,7 @@ export function AnimalMain() {
   const navFooterRef = useRef<HTMLDivElement>(null);
   const navScrollBtnRef = useRef<HTMLButtonElement>(null);
   const streamCamsRef = useRef<HTMLDivElement>(null);
+  const favoritePetIds = useFavoritePetIds();
 
   const { slug, petId } = useMemo(() => {
     if (!cameras?.length) return { slug: "panda", petId: 0 };
@@ -177,6 +182,7 @@ export function AnimalMain() {
 
   const pageBooting = cameras === null && !camerasFailed;
   const showZoos = cameras && cameras.length > 0 && !camerasFailed;
+  const favorite = petId ? favoritePetIds.includes(petId) : false;
 
   function scrollCams(dir: -1 | 1) {
     const cams = streamCamsRef.current;
@@ -386,9 +392,26 @@ export function AnimalMain() {
             <section className="support" aria-hidden={false}>
               <div className="support__container">
                 <div className="support__content">
-                  <h4 className="support__title" id="support-title">
-                    {petDetail ? `Support ${petDetail.commonName}!` : "Support"}
-                  </h4>
+                  <div className="support__title-row">
+                    <h4 className="support__title" id="support-title">
+                      {petDetail ? `Support ${petDetail.commonName}!` : "Support"}
+                    </h4>
+                    {petId ? (
+                      <button
+                        type="button"
+                        className={`support__favorite${favorite ? " support__favorite--active" : ""}`}
+                        aria-label={
+                          favorite
+                            ? `Remove ${petDetail?.commonName ?? "animal"} from favorites`
+                            : `Add ${petDetail?.commonName ?? "animal"} to favorites`
+                        }
+                        aria-pressed={favorite}
+                        onClick={() => toggleFavoritePet(petId)}
+                      >
+                        {favorite ? "Saved in favorites" : "Save to favorites"}
+                      </button>
+                    ) : null}
+                  </div>
                   <p className="support__text support__text-wrap" id="support-text">
                     {petDetail?.description ?? cameraRow?.text ?? ""}
                   </p>

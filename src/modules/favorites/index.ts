@@ -1,0 +1,1 @@
+export { FavoritesMain } from "./FavoritesMain";
